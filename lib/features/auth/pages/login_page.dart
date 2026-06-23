@@ -29,8 +29,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           child: Column(
             children: [
               AuthHeader(
-                title: 'Welcome Back',
-                subtitle: 'Sign in to your account',
+                title: 'Selamat Datang Kembali',
+                subtitle: 'Masuk ke akun Anda',
                 showLogo: true,
                 onBack: () {
                   if (context.canPop()) {
@@ -52,12 +52,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ),
               AuthFooter(
-                primaryText: 'New to EasySell POS?',
-                actionText: 'Create Account',
+                primaryText: 'Baru di CV. Sari Bulan POS?',
+                actionText: 'Buat Akun',
                 onAction: () => context.go('/register'),
                 links: [
                   AppTextButton(
-                    'Forgot your password?',
+                    'Lupa kata sandi Anda?',
                     onPressed: () => context.go('/forgot-password'),
                   ),
                 ],

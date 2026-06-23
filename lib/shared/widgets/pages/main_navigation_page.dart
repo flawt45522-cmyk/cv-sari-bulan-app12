@@ -31,11 +31,11 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: _currentIndex,
         items: const [
-          AppBottomNavigationItem(icon: Icons.home, label: 'Home'),
-          AppBottomNavigationItem(icon: Icons.point_of_sale, label: 'POS'),
-          AppBottomNavigationItem(icon: Icons.inventory, label: 'Inventory'),
-          AppBottomNavigationItem(icon: Icons.analytics, label: 'Reports'),
-          AppBottomNavigationItem(icon: Icons.settings, label: 'Settings'),
+          AppBottomNavigationItem(icon: Icons.home, label: 'Beranda'),
+          AppBottomNavigationItem(icon: Icons.point_of_sale, label: 'Kasir'),
+          AppBottomNavigationItem(icon: Icons.inventory, label: 'Inventaris'),
+          AppBottomNavigationItem(icon: Icons.analytics, label: 'Laporan'),
+          AppBottomNavigationItem(icon: Icons.settings, label: 'Pengaturan'),
         ],
         onTap: (index) {
           setState(() {
@@ -72,12 +72,12 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                'Welcome to EasySell POS',
+                'Selamat Datang di CV. Sari Bulan POS',
                 variant: AppTextVariant.headlineMedium,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'Your complete point-of-sale solution for small businesses',
+                'Solusi point-of-sale lengkap untuk bisnis kecil Anda',
                 variant: AppTextVariant.bodyLarge,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -87,7 +87,7 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                   SizedBox(
                     width: double.infinity,
                     child: AppButton(
-                      'Start Selling',
+                      'Mulai Berjualan',
                       variant: AppButtonVariant.primary,
                       onPressed: () => setState(() => _currentIndex = 1),
                       icon: Icons.point_of_sale,
@@ -97,7 +97,7 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                   SizedBox(
                     width: double.infinity,
                     child: AppButton(
-                      'Manage Inventory',
+                      'Kelola Inventaris',
                       variant: AppButtonVariant.secondary,
                       onPressed: () => setState(() => _currentIndex = 2),
                       icon: Icons.inventory,
@@ -188,12 +188,12 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                   children: [
                     Expanded(
                       child: AppText(
-                        'Sales Trend (Last 7 Days)',
+                        'Tren Penjualan (7 Hari Terakhir)',
                         variant: AppTextVariant.titleLarge,
                       ),
                     ),
                     AppText(
-                      'Total: \$${last7Days.fold(0.0, (sum, d) => sum + (d['total'] as double)).toStringAsFixed(2)}',
+                      'Total: Rp${last7Days.fold(0.0, (sum, d) => sum + (d['total'] as double)).toStringAsFixed(2)}',
                       variant: AppTextVariant.bodyMedium,
                       color: AppColors.primary,
                     ),
@@ -228,7 +228,7 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                                 child: Center(
                                   child: total > 0
                                       ? AppText(
-                                          '\$${total.toStringAsFixed(0)}',
+                                          'Rp${total.toStringAsFixed(0)}',
                                           variant: AppTextVariant.caption,
                                           color: AppColors.onPrimary,
                                         )
@@ -243,7 +243,7 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                               ),
                               const SizedBox(height: AppSpacing.xs),
                               AppText(
-                                '$count sales',
+                                '$count penjualan',
                                 variant: AppTextVariant.caption,
                                 color: AppColors.textHint,
                               ),
@@ -260,19 +260,19 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
                   children: [
                     Expanded(
                       child: _buildStatItem(
-                        'Avg/Day',
-                        '\$${(last7Days.fold(0.0, (sum, d) => sum + (d['total'] as double)) / 7).toStringAsFixed(2)}',
+                        'Rata2/Hari',
+                        'Rp${(last7Days.fold(0.0, (sum, d) => sum + (d['total'] as double)) / 7).toStringAsFixed(2)}',
                       ),
                     ),
                     Expanded(
                       child: _buildStatItem(
-                        'Best Day',
-                        '\$${last7Days.map((d) => d['total'] as double).reduce((a, b) => a > b ? a : b).toStringAsFixed(2)}',
+                        'Hari Terbaik',
+                        'Rp${last7Days.map((d) => d['total'] as double).reduce((a, b) => a > b ? a : b).toStringAsFixed(2)}',
                       ),
                     ),
                     Expanded(
                       child: _buildStatItem(
-                        'Total Sales',
+                        'Total Penjualan',
                         '${last7Days.fold(0, (sum, d) => sum + (d['count'] as int))}',
                       ),
                     ),
@@ -394,11 +394,11 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
           child: Column(
             children: [
               AppText(
-                'Sales Trend (Last 7 Days)',
+                'Tren Penjualan (7 Hari Terakhir)',
                 variant: AppTextVariant.titleLarge,
               ),
               const SizedBox(height: AppSpacing.lg),
-              AppText('Error loading data: $error', color: AppColors.error),
+              AppText('Gagal memuat data: $error', color: AppColors.error),
             ],
           ),
         ),
@@ -424,7 +424,7 @@ class _MainNavigationPageState extends ConsumerState<MainNavigationPage> {
   }
 
   String _getDayName(DateTime date) {
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
     return days[date.weekday - 1];
   }
 }

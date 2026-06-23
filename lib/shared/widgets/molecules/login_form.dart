@@ -80,7 +80,7 @@ class _LoginFormState extends State<LoginForm> {
           AppTextField(
             controller: _emailController,
             label: 'Email',
-            hint: 'Enter your email address',
+            hint: 'Masukkan alamat email Anda',
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
             validator: _validateEmail,
@@ -88,8 +88,8 @@ class _LoginFormState extends State<LoginForm> {
           const SizedBox(height: AppSpacing.md),
           AppPasswordField(
             controller: _passwordController,
-            label: 'Password',
-            hint: 'Enter your password',
+            label: 'Kata Sandi',
+            hint: 'Masukkan kata sandi Anda',
             validator: _validatePassword,
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -97,14 +97,14 @@ class _LoginFormState extends State<LoginForm> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               AppTextButton(
-                'Forgot Password?',
+                'Lupa Kata Sandi?',
                 onPressed: widget.onForgotPassword,
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
-            'Sign In',
+            'Masuk',
             variant: AppButtonVariant.primary,
             onPressed: widget.isLoading ? null : _handleSubmit,
             loading: widget.isLoading,
@@ -126,20 +126,20 @@ class _LoginFormState extends State<LoginForm> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return 'Email wajib diisi';
     }
     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-      return 'Please enter a valid email address';
+      return 'Harap masukkan alamat email yang valid';
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return 'Kata sandi wajib diisi';
     }
     if (value.length < 6) {
-      return 'Password must be at least 6 characters';
+      return 'Kata sandi harus terdiri dari minimal 6 karakter';
     }
     return null;
   }

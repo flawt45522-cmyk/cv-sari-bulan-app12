@@ -48,7 +48,7 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Add Product',
+            'Tambah Produk',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -80,15 +80,15 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Product Information', variant: AppTextVariant.titleLarge),
+            AppText('Informasi Produk', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
             AppTextField(
-              label: 'Product Name',
+              label: 'Nama Produk',
               controller: _nameController,
-              hint: 'Enter product name',
+              hint: 'Masukkan nama produk',
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Product name is required';
+                  return 'Nama produk wajib diisi';
                 }
                 return null;
               },
@@ -97,10 +97,10 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
             AppTextField(
               label: 'SKU',
               controller: _skuController,
-              hint: 'Enter product SKU',
+              hint: 'Masukkan SKU produk',
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'SKU is required';
+                  return 'SKU wajib diisi';
                 }
                 return null;
               },
@@ -110,16 +110,16 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
               children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Price',
+                    label: 'Harga',
                     controller: _priceController,
                     hint: '0.00',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Price is required';
+                        return 'Harga wajib diisi';
                       }
                       if (double.tryParse(value) == null) {
-                        return 'Enter a valid price';
+                        return 'Masukkan harga yang valid';
                       }
                       return null;
                     },
@@ -128,12 +128,12 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: AppTextField(
-                    label: 'Category',
+                    label: 'Kategori',
                     controller: _categoryController,
-                    hint: 'e.g., Beverages',
+                    hint: 'mis., Minuman',
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Category is required';
+                        return 'Kategori wajib diisi';
                       }
                       return null;
                     },
@@ -146,16 +146,16 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
               children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Current Stock',
+                    label: 'Stok Saat Ini',
                     controller: _stockController,
                     hint: '0',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Stock is required';
+                        return 'Stok wajib diisi';
                       }
                       if (int.tryParse(value) == null) {
-                        return 'Enter a valid number';
+                        return 'Masukkan angka yang valid';
                       }
                       return null;
                     },
@@ -164,16 +164,16 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: AppTextField(
-                    label: 'Minimum Stock',
+                    label: 'Stok Minimum',
                     controller: _minStockController,
                     hint: '0',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Minimum stock is required';
+                        return 'Stok minimum wajib diisi';
                       }
                       if (int.tryParse(value) == null) {
-                        return 'Enter a valid number';
+                        return 'Masukkan angka yang valid';
                       }
                       return null;
                     },
@@ -183,9 +183,9 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
-              label: 'Description',
+              label: 'Deskripsi',
               controller: _descriptionController,
-              hint: 'Enter product description (optional)',
+              hint: 'Masukkan deskripsi produk (opsional)',
               maxLines: 3,
             ),
           ],
@@ -199,7 +199,7 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
       children: [
         Expanded(
           child: AppButton(
-            'Cancel',
+            'Batal',
             variant: AppButtonVariant.secondary,
             onPressed: _isLoading ? null : () => context.pop(),
           ),
@@ -207,7 +207,7 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: AppButton(
-            'Add Product',
+            'Tambah Produk',
             variant: AppButtonVariant.primary,
             onPressed: _isLoading ? null : _addProduct,
             loading: _isLoading,
@@ -239,12 +239,12 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
       );
 
       if (mounted) {
-        _showSnackBar('Product added successfully!');
+        _showSnackBar('Produk berhasil ditambahkan!');
         context.pop();
       }
     } catch (e) {
       if (mounted) {
-        _showSnackBar('Error adding product: ${e.toString()}');
+        _showSnackBar('Gagal menambahkan produk: ${e.toString()}');
       }
     } finally {
       if (mounted) {

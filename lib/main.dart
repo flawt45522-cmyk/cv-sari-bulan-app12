@@ -1,4 +1,4 @@
-import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core/firebase_core.dart' as firebase_core;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,7 +10,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    await Firebase.initializeApp(
+    await firebase_core.Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
   } catch (e) {
@@ -23,11 +23,11 @@ void main() async {
 
   await FirebaseService.initialize();
 
-  runApp(const ProviderScope(child: EasySellPOSApp()));
+  runApp(const ProviderScope(child: CvSariBulanApp()));
 }
 
-class EasySellPOSApp extends StatelessWidget {
-  const EasySellPOSApp({super.key});
+class CvSariBulanApp extends StatelessWidget {
+  const CvSariBulanApp({super.key});
 
   @override
   Widget build(BuildContext context) {

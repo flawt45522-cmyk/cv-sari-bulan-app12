@@ -85,8 +85,8 @@ class _RegisterFormState extends State<RegisterForm> {
           ],
           AppTextField(
             controller: _nameController,
-            label: 'Full Name',
-            hint: 'Enter your full name',
+            label: 'Nama Lengkap',
+            hint: 'Masukkan nama lengkap Anda',
             prefixIcon: Icons.person_outlined,
             validator: _validateName,
           ),
@@ -94,7 +94,7 @@ class _RegisterFormState extends State<RegisterForm> {
           AppTextField(
             controller: _emailController,
             label: 'Email',
-            hint: 'Enter your email address',
+            hint: 'Masukkan alamat email Anda',
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
             validator: _validateEmail,
@@ -102,26 +102,26 @@ class _RegisterFormState extends State<RegisterForm> {
           const SizedBox(height: AppSpacing.md),
           AppPasswordField(
             controller: _passwordController,
-            label: 'Password',
-            hint: 'Create a password',
+            label: 'Kata Sandi',
+            hint: 'Buat kata sandi',
             validator: _validatePassword,
           ),
           const SizedBox(height: AppSpacing.md),
           AppPasswordField(
             controller: _confirmPasswordController,
-            label: 'Confirm Password',
-            hint: 'Confirm your password',
+            label: 'Konfirmasi Kata Sandi',
+            hint: 'Konfirmasi kata sandi Anda',
             validator: _validateConfirmPassword,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppSwitch(
-            label: 'I agree to the Terms of Service and Privacy Policy',
+            label: 'Saya setuju dengan Persyaratan Layanan dan Kebijakan Privasi',
             value: widget.agreeToTerms,
             onChanged: widget.onAgreeToTermsChanged,
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
-            'Create Account',
+            'Buat Akun',
             variant: widget.agreeToTerms
                 ? AppButtonVariant.primary
                 : AppButtonVariant.secondary,
@@ -149,43 +149,43 @@ class _RegisterFormState extends State<RegisterForm> {
 
   String? _validateName(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Full name is required';
+      return 'Nama lengkap wajib diisi';
     }
     if (value.length < 2) {
-      return 'Name must be at least 2 characters';
+      return 'Nama harus terdiri dari minimal 2 karakter';
     }
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return 'Email wajib diisi';
     }
     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-      return 'Please enter a valid email address';
+      return 'Harap masukkan alamat email yang valid';
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return 'Kata sandi wajib diisi';
     }
     if (value.length < 8) {
-      return 'Password must be at least 8 characters';
+      return 'Kata sandi harus terdiri dari minimal 8 karakter';
     }
     if (!RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)').hasMatch(value)) {
-      return 'Password must contain uppercase, lowercase, and number';
+      return 'Kata sandi harus mengandung huruf besar, huruf kecil, dan angka';
     }
     return null;
   }
 
   String? _validateConfirmPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return 'Harap konfirmasi kata sandi Anda';
     }
     if (value != _passwordController.text) {
-      return 'Passwords do not match';
+      return 'Kata sandi tidak cocok';
     }
     return null;
   }

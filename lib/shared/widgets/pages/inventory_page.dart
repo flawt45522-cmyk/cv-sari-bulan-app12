@@ -39,7 +39,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Inventory Management',
+            'Manajemen Inventaris',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -50,7 +50,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
             child: AppIconButton(
               Icons.add,
               onPressed: () => _navigateToAddProduct(),
-              tooltip: 'Add Product',
+              tooltip: 'Tambah Produk',
             ),
           ),
         ],
@@ -80,14 +80,14 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Stock Summary', variant: AppTextVariant.titleLarge),
+            AppText('Ringkasan Stok', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
             statsAsync.when(
               data: (stats) => Row(
                 children: [
                   Expanded(
                     child: _buildSummaryItem(
-                      'Total Products',
+                      'Total Produk',
                       stats.totalProducts.toString(),
                       Icons.inventory,
                       color: AppColors.primary,
@@ -96,7 +96,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                   Container(width: 1, height: 40, color: AppColors.outline),
                   Expanded(
                     child: _buildSummaryItem(
-                      'Low Stock',
+                      'Stok Rendah',
                       stats.lowStock.toString(),
                       Icons.warning,
                       color: AppColors.warning,
@@ -105,7 +105,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                   Container(width: 1, height: 40, color: AppColors.outline),
                   Expanded(
                     child: _buildSummaryItem(
-                      'Out of Stock',
+                      'Stok Habis',
                       stats.outOfStock.toString(),
                       Icons.error,
                       color: AppColors.error,
@@ -115,7 +115,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
               ),
               loading: () => _buildStockSummaryShimmer(),
               error: (error, stack) => AppText(
-                'Error loading stats: $error',
+                'Gagal memuat statistik: $error',
                 variant: AppTextVariant.bodySmall,
                 color: AppColors.error,
               ),
@@ -228,7 +228,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Product Inventory', variant: AppTextVariant.titleLarge),
+            AppText('Inventaris Produk', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
             productsAsync.when(
               data: (products) {
@@ -261,7 +261,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
               },
               loading: () => _buildProductListShimmer(),
               error: (error, stack) => AppText(
-                'Error loading products: $error',
+                'Gagal memuat produk: $error',
                 variant: AppTextVariant.bodySmall,
                 color: AppColors.error,
               ),
@@ -280,19 +280,19 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
           Icon(Icons.inventory_2_outlined, size: 64, color: AppColors.textHint),
           const SizedBox(height: AppSpacing.lg),
           AppText(
-            'No products found',
+            'Produk tidak ditemukan',
             variant: AppTextVariant.titleMedium,
             color: AppColors.textSecondary,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppText(
-            'Add your first product to get started',
+            'Tambahkan produk pertama Anda untuk memulai',
             variant: AppTextVariant.bodyMedium,
             color: AppColors.textHint,
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
-            'Add Product',
+            'Tambah Produk',
             variant: AppButtonVariant.primary,
             onPressed: () => _navigateToAddProduct(),
             icon: Icons.add,
@@ -319,7 +319,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                 children: [
                   AppText(product.name, variant: AppTextVariant.bodyMedium),
                   AppText(
-                    '\$${product.price.toStringAsFixed(2)}',
+                    'Rp${product.price.toStringAsFixed(2)}',
                     variant: AppTextVariant.bodySmall,
                     color: AppColors.textSecondary,
                   ),
@@ -335,7 +335,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 AppText(
-                  'Stock: ${product.stock}',
+                  'Stok: ${product.stock}',
                   variant: AppTextVariant.bodySmall,
                   color: AppColors.textSecondary,
                 ),
@@ -357,19 +357,19 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
   Widget _buildStockStatus(int stock, int minStock) {
     if (stock == 0) {
       return AppBadge(
-        'Out of Stock',
+        'Stok Habis',
         variant: AppBadgeVariant.error,
         size: AppBadgeSize.small,
       );
     } else if (stock <= minStock) {
       return AppBadge(
-        'Low Stock',
+        'Stok Rendah',
         variant: AppBadgeVariant.warning,
         size: AppBadgeSize.small,
       );
     } else {
       return AppBadge(
-        'In Stock',
+        'Tersedia',
         variant: AppBadgeVariant.success,
         size: AppBadgeSize.small,
       );

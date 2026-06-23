@@ -44,7 +44,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppText(
-            'Enter your email address and we\'ll send you a link to reset your password.',
+            'Masukkan alamat email Anda dan kami akan mengirimi Anda tautan untuk mengatur ulang kata sandi Anda.',
             variant: AppTextVariant.bodyMedium,
             color: AppColors.textSecondary,
             textAlign: TextAlign.center,
@@ -101,14 +101,14 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           AppTextField(
             controller: _emailController,
             label: 'Email',
-            hint: 'Enter your email address',
+            hint: 'Masukkan alamat email Anda',
             keyboardType: TextInputType.emailAddress,
             prefixIcon: Icons.email_outlined,
             validator: _validateEmail,
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
-            'Send Reset Link',
+            'Kirim Tautan Atur Ulang',
             variant: AppButtonVariant.primary,
             onPressed: widget.isLoading ? null : _handleSubmit,
             loading: widget.isLoading,
@@ -127,10 +127,10 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return 'Email wajib diisi';
     }
     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-      return 'Please enter a valid email address';
+      return 'Harap masukkan alamat email yang valid';
     }
     return null;
   }

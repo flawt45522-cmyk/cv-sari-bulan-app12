@@ -69,7 +69,7 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Edit Product',
+            'Edit Produk',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -101,15 +101,15 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Product Information', variant: AppTextVariant.titleLarge),
+            AppText('Informasi Produk', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
             AppTextField(
-              label: 'Product Name',
+              label: 'Nama Produk',
               controller: _nameController,
-              hint: 'Enter product name',
+              hint: 'Masukkan nama produk',
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Product name is required';
+                  return 'Nama produk wajib diisi';
                 }
                 return null;
               },
@@ -119,16 +119,16 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
               children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Price',
+                    label: 'Harga',
                     controller: _priceController,
                     hint: '0.00',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Price is required';
+                        return 'Harga wajib diisi';
                       }
                       if (double.tryParse(value) == null) {
-                        return 'Enter a valid price';
+                        return 'Masukkan harga yang valid';
                       }
                       return null;
                     },
@@ -137,9 +137,9 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: AppTextField(
-                    label: 'Category',
+                    label: 'Kategori',
                     controller: _categoryController,
-                    hint: 'e.g., Beverages',
+                    hint: 'mis., Minuman',
                   ),
                 ),
               ],
@@ -149,16 +149,16 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
               children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Current Stock',
+                    label: 'Stok Saat Ini',
                     controller: _stockController,
                     hint: '0',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Stock is required';
+                        return 'Stok wajib diisi';
                       }
                       if (int.tryParse(value) == null) {
-                        return 'Enter a valid number';
+                        return 'Masukkan angka yang valid';
                       }
                       return null;
                     },
@@ -167,16 +167,16 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: AppTextField(
-                    label: 'Minimum Stock',
+                    label: 'Stok Minimum',
                     controller: _minStockController,
                     hint: '0',
                     keyboardType: TextInputType.number,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Minimum stock is required';
+                        return 'Stok minimum wajib diisi';
                       }
                       if (int.tryParse(value) == null) {
-                        return 'Enter a valid number';
+                        return 'Masukkan angka yang valid';
                       }
                       return null;
                     },
@@ -186,9 +186,9 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
-              label: 'Description',
+              label: 'Deskripsi',
               controller: _descriptionController,
-              hint: 'Enter product description (optional)',
+              hint: 'Masukkan deskripsi produk (opsional)',
               maxLines: 3,
             ),
           ],
@@ -202,7 +202,7 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
       children: [
         Expanded(
           child: AppButton(
-            'Cancel',
+            'Batal',
             variant: AppButtonVariant.secondary,
             onPressed: () => Navigator.pop(context),
           ),
@@ -210,7 +210,7 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: AppButton(
-            'Save Changes',
+            'Simpan Perubahan',
             variant: AppButtonVariant.primary,
             onPressed: _isLoading ? null : _saveProduct,
             icon: _isLoading ? null : Icons.save,
@@ -262,12 +262,12 @@ class _EditProductPageState extends ConsumerState<EditProductPage> {
         );
 
         if (mounted) {
-          _showSnackBar('Product updated successfully!');
+          _showSnackBar('Produk berhasil diperbarui!');
           Navigator.pop(context);
         }
       } catch (e) {
         if (mounted) {
-          _showSnackBar('Error updating product: $e');
+          _showSnackBar('Gagal memperbarui produk: $e');
         }
       } finally {
         if (mounted) {

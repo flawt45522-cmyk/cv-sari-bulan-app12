@@ -23,9 +23,9 @@ class WelcomePage extends StatelessWidget {
                 child: Column(
                   children: [
                     AuthHeader(
-                      title: 'Welcome to EasySell POS',
+                      title: 'Selamat Datang di CV. Sari Bulan POS',
                       subtitle:
-                          'Your complete point-of-sale solution for small businesses',
+                          'Solusi point-of-sale lengkap untuk bisnis kecil Anda',
                       showLogo: true,
                     ),
                     const SizedBox(height: AppSpacing.xl),
@@ -37,12 +37,12 @@ class WelcomePage extends StatelessWidget {
               ),
             ),
             AuthFooter(
-              primaryText: 'Ready to get started?',
-              actionText: 'Get Started',
+              primaryText: 'Siap untuk memulai?',
+              actionText: 'Mulai',
               onAction: () => context.go('/register'),
               links: [
                 AppTextButton(
-                  'Already have an account? Sign In',
+                  'Sudah punya akun? Masuk',
                   onPressed: () => context.go('/login'),
                 ),
               ],
@@ -57,23 +57,23 @@ class WelcomePage extends StatelessWidget {
     final features = [
       {
         'icon': Icons.point_of_sale,
-        'title': 'Easy Point of Sale',
-        'description': 'Process sales quickly and efficiently',
+        'title': 'Point of Sale yang Mudah',
+        'description': 'Proses penjualan dengan cepat dan efisien',
       },
       {
         'icon': Icons.inventory,
-        'title': 'Inventory Management',
-        'description': 'Track stock levels and manage products',
+        'title': 'Manajemen Inventaris',
+        'description': 'Lacak tingkat stok dan kelola produk',
       },
       {
         'icon': Icons.analytics,
-        'title': 'Sales Analytics',
-        'description': 'Get insights into your business performance',
+        'title': 'Analitik Penjualan',
+        'description': 'Dapatkan wawasan tentang kinerja bisnis Anda',
       },
       {
         'icon': Icons.receipt,
-        'title': 'Digital Receipts',
-        'description': 'Generate and email receipts to customers',
+        'title': 'Struk Digital',
+        'description': 'Buat dan kirim struk melalui email kepada pelanggan',
       },
     ];
 
@@ -136,18 +136,18 @@ class WelcomePage extends StatelessWidget {
       child: Column(
         children: [
           AppText(
-            'Why Choose EasySell POS?',
+            'Mengapa Memilih CV. Sari Bulan POS?',
             variant: AppTextVariant.titleLarge,
             color: AppColors.onPrimaryContainer,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.md),
           AppText(
-            '• No setup fees or monthly subscriptions\n'
-            '• Works offline when internet is unavailable\n'
-            '• Easy to use interface for all skill levels\n'
-            '• Secure cloud backup of your data\n'
-            '• 24/7 customer support',
+            '• Tanpa biaya penyiapan atau langganan bulanan\n'
+            '• Bekerja offline saat internet tidak tersedia\n'
+            '• Antarmuka yang mudah digunakan untuk semua tingkat keahlian\n'
+            '• Cadangan cloud data Anda yang aman\n'
+            '• Dukungan pelanggan 24/7',
             variant: AppTextVariant.bodyMedium,
             color: AppColors.onPrimaryContainer,
           ),

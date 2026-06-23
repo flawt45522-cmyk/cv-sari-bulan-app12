@@ -29,8 +29,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           child: Column(
             children: [
               AuthHeader(
-                title: 'Reset Password',
-                subtitle: 'Enter your email to receive a reset link',
+                title: 'Atur Ulang Kata Sandi',
+                subtitle: 'Masukkan email Anda untuk menerima tautan atur ulang',
                 showLogo: true,
                 onBack: () {
                   if (context.canPop()) {
@@ -51,8 +51,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 ),
               ),
               AuthFooter(
-                primaryText: 'Remember your password?',
-                actionText: 'Sign In',
+                primaryText: 'Ingat kata sandi Anda?',
+                actionText: 'Masuk',
                 onAction: () => context.go('/login'),
               ),
             ],
@@ -74,7 +74,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       await authService.sendPasswordResetEmail(email);
       
       setState(() {
-        _successMessage = 'Password reset link sent to $email';
+        _successMessage = 'Tautan atur ulang kata sandi dikirim ke $email';
       });
       
       Future.delayed(const Duration(seconds: 3), () {

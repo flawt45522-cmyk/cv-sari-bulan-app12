@@ -16,11 +16,14 @@ final currentUserProvider = Provider<User?>((ref) {
 });
 
 final authServiceProvider = Provider<AuthService>((ref) {
-  return AuthService();
+  return AuthService(ref);
 });
 
 class AuthService {
+  final Ref _ref;
   final FirebaseService _firebaseService = FirebaseService.instance;
+
+  AuthService(this._ref);
 
   Future<UserCredential> signInWithEmailAndPassword({
     required String email,
@@ -80,6 +83,7 @@ class AuthService {
 
   Future<void> updateBusinessName(String businessName) async {
     await _firebaseService.updateBusinessName(businessName);
+    _ref.invalidate(businessNameProvider);
   }
 
   Future<String?> getBusinessName() async {
@@ -103,36 +107,25 @@ class AuthService {
   }
 }
 
-final businessNameProvider = StateNotifierProvider<BusinessNameNotifier, AsyncValue<String?>>((ref) {
-  return BusinessNameNotifier(ref.read(authServiceProvider));
+final businessNameProvider = AsyncNotifierProvider<BusinessNameNotifier, String?>(() {
+  return BusinessNameNotifier();
 });
 
-class BusinessNameNotifier extends StateNotifier<AsyncValue<String?>> {
-  final AuthService _authService;
-
-  BusinessNameNotifier(this._authService) : super(const AsyncValue.loading()) {
-    _loadBusinessName();
-  }
-
-  Future<void> _loadBusinessName() async {
-    try {
-      final businessName = await _authService.getBusinessName();
-      state = AsyncValue.data(businessName);
-    } catch (e) {
-      state = AsyncValue.error(e, StackTrace.current);
-    }
+class BusinessNameNotifier extends AsyncNotifier<String?> {
+  @override
+  Future<String?> build() async {
+    return ref.read(authServiceProvider).getBusinessName();
   }
 
   Future<void> updateBusinessName(String businessName) async {
-    try {
-      await _authService.updateBusinessName(businessName);
-      state = AsyncValue.data(businessName);
-    } catch (e) {
-      state = AsyncValue.error(e, StackTrace.current);
-    }
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() async {
+      await ref.read(authServiceProvider).updateBusinessName(businessName);
+      return ref.read(authServiceProvider).getBusinessName();
+    });
   }
 
   void refresh() {
-    _loadBusinessName();
+    ref.invalidate(businessNameProvider);
   }
 }

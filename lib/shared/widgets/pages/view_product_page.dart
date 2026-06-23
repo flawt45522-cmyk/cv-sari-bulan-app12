@@ -23,14 +23,14 @@ class ViewProductPage extends ConsumerWidget {
 
     final productAsync = productId != null
         ? ref.watch(productByIdStreamProvider(productId))
-        : AsyncValue.error('Product ID not found', StackTrace.current);
+        : AsyncValue.error('ID Produk tidak ditemukan', StackTrace.current);
 
     return Scaffold(
       appBar: AppAppBar(
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Product Details',
+            'Detail Produk',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -40,7 +40,7 @@ class ViewProductPage extends ConsumerWidget {
         child: productAsync.when(
           data: (currentProduct) {
             if (currentProduct == null) {
-              return const Center(child: AppText('Product not found'));
+              return const Center(child: AppText('Produk tidak ditemukan'));
             }
             return SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.lg),
@@ -61,10 +61,10 @@ class ViewProductPage extends ConsumerWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                AppText('Error loading product: $error'),
+                AppText('Gagal memuat produk: $error'),
                 const SizedBox(height: AppSpacing.md),
                 AppButton(
-                  'Retry',
+                  'Coba Lagi',
                   onPressed: () =>
                       ref.invalidate(productByIdProvider(productId!)),
                 ),
@@ -83,16 +83,16 @@ class ViewProductPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Product Information', variant: AppTextVariant.titleLarge),
+            AppText('Informasi Produk', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
-            _buildInfoRow('Name', currentProduct.name),
+            _buildInfoRow('Nama', currentProduct.name),
             _buildInfoRow(
-              'Price',
-              '\$${currentProduct.price.toStringAsFixed(2)}',
+              'Harga',
+              'Rp${currentProduct.price.toStringAsFixed(2)}',
             ),
-            _buildInfoRow('Category', currentProduct.category),
+            _buildInfoRow('Kategori', currentProduct.category),
             if (currentProduct.description.isNotEmpty)
-              _buildInfoRow('Description', currentProduct.description),
+              _buildInfoRow('Deskripsi', currentProduct.description),
           ],
         ),
       ),
@@ -106,10 +106,10 @@ class ViewProductPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Stock Information', variant: AppTextVariant.titleLarge),
+            AppText('Informasi Stok', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
-            _buildInfoRow('Current Stock', currentProduct.stock.toString()),
-            _buildInfoRow('Minimum Stock', currentProduct.minStock.toString()),
+            _buildInfoRow('Stok Saat Ini', currentProduct.stock.toString()),
+            _buildInfoRow('Stok Minimum', currentProduct.minStock.toString()),
             const SizedBox(height: AppSpacing.md),
             Row(
               children: [
@@ -155,19 +155,19 @@ class ViewProductPage extends ConsumerWidget {
   Widget _buildStockStatus(int stock, int minStock) {
     if (stock == 0) {
       return AppBadge(
-        'Out of Stock',
+        'Stok Habis',
         variant: AppBadgeVariant.error,
         size: AppBadgeSize.medium,
       );
     } else if (stock <= minStock) {
       return AppBadge(
-        'Low Stock',
+        'Stok Rendah',
         variant: AppBadgeVariant.warning,
         size: AppBadgeSize.medium,
       );
     } else {
       return AppBadge(
-        'In Stock',
+        'Tersedia',
         variant: AppBadgeVariant.success,
         size: AppBadgeSize.medium,
       );
@@ -178,7 +178,7 @@ class ViewProductPage extends ConsumerWidget {
     return SizedBox(
       width: double.infinity,
       child: AppButton(
-        'Edit Product',
+        'Edit Produk',
         variant: AppButtonVariant.primary,
         onPressed: () => _navigateToEdit(context, currentProduct),
         icon: Icons.edit,

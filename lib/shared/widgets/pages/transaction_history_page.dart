@@ -26,8 +26,8 @@ class _TransactionHistoryPageState
     extends ConsumerState<TransactionHistoryPage> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
-  String _selectedFilter = 'All';
-  String _selectedSort = 'Newest';
+  String _selectedFilter = 'Semua';
+  String _selectedSort = 'Terbaru';
 
   @override
   void dispose() {
@@ -59,7 +59,7 @@ class _TransactionHistoryPageState
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Transaction History',
+            'Riwayat Transaksi',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -89,7 +89,7 @@ class _TransactionHistoryPageState
                   child: AppSearchField(
                     controller: _searchController,
                     hint:
-                        'Search by transaction number, items, payment method...',
+                        'Cari berdasarkan nomor transaksi, item, metode pembayaran...',
                     onChanged: _onSearchChanged,
                   ),
                 ),
@@ -97,7 +97,7 @@ class _TransactionHistoryPageState
                 AppIconButton(
                   Icons.filter_list,
                   onPressed: _showFilterDialog,
-                  tooltip: 'Filter & Sort',
+                  tooltip: 'Filter & Urutkan',
                   variant: AppIconButtonVariant.secondary,
                 ),
               ],
@@ -147,8 +147,8 @@ class _TransactionHistoryPageState
           children: [
             Expanded(
               child: _buildStatCard(
-                'Today\'s Sales',
-                '\$${todayTotal.toStringAsFixed(2)}',
+                'Penjualan Hari Ini',
+                'Rp${todayTotal.toStringAsFixed(2)}',
                 Icons.today,
                 AppColors.primary,
               ),
@@ -156,7 +156,7 @@ class _TransactionHistoryPageState
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _buildStatCard(
-                'Today\'s Orders',
+                'Pesanan Hari Ini',
                 todayCount.toString(),
                 Icons.receipt,
                 AppColors.secondary,
@@ -169,7 +169,7 @@ class _TransactionHistoryPageState
           children: [
             Expanded(
               child: _buildStatCard(
-                'Total Orders',
+                'Total Pesanan',
                 totalTransactions.toString(),
                 Icons.history,
                 AppColors.tertiary,
@@ -178,8 +178,8 @@ class _TransactionHistoryPageState
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _buildStatCard(
-                'Avg. Order',
-                '\$${avgOrder.toStringAsFixed(2)}',
+                'Rata-rata Pesanan',
+                'Rp${avgOrder.toStringAsFixed(2)}',
                 Icons.trending_up,
                 AppColors.accent,
               ),
@@ -298,7 +298,7 @@ class _TransactionHistoryPageState
             : allTransactions;
 
         // Apply status filter
-        final statusFilteredTransactions = _selectedFilter == 'All'
+        final statusFilteredTransactions = _selectedFilter == 'Semua'
             ? filteredTransactions
             : filteredTransactions
                   .where((transaction) => transaction.status == _selectedFilter)
@@ -309,20 +309,20 @@ class _TransactionHistoryPageState
           statusFilteredTransactions,
         );
         switch (_selectedSort) {
-          case 'Newest':
+          case 'Terbaru':
             sortedTransactions.sort(
               (a, b) => b.createdAt.compareTo(a.createdAt),
             );
             break;
-          case 'Oldest':
+          case 'Terlama':
             sortedTransactions.sort(
               (a, b) => a.createdAt.compareTo(b.createdAt),
             );
             break;
-          case 'Highest Amount':
+          case 'Jumlah Tertinggi':
             sortedTransactions.sort((a, b) => b.total.compareTo(a.total));
             break;
-          case 'Lowest Amount':
+          case 'Jumlah Terendah':
             sortedTransactions.sort((a, b) => a.total.compareTo(b.total));
             break;
         }
@@ -509,7 +509,7 @@ class _TransactionHistoryPageState
                       color: AppColors.textPrimary,
                     ),
                     AppText(
-                      '\$${item.subtotal.toStringAsFixed(2)}',
+                      'Rp${item.subtotal.toStringAsFixed(2)}',
                       variant: AppTextVariant.bodyMedium,
                       color: AppColors.textPrimary,
                     ),
@@ -525,13 +525,13 @@ class _TransactionHistoryPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      'Total: \$${transaction.total.toStringAsFixed(2)}',
+                      'Total: Rp${transaction.total.toStringAsFixed(2)}',
                       variant: AppTextVariant.titleMedium,
                       color: AppColors.primary,
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     AppText(
-                      '${transaction.paymentMethod} • ${transaction.items.length} items',
+                      '${transaction.paymentMethod} • ${transaction.items.length} item',
                       variant: AppTextVariant.bodySmall,
                       color: AppColors.textSecondary,
                     ),
@@ -542,17 +542,17 @@ class _TransactionHistoryPageState
                     AppIconButton(
                       Icons.copy,
                       onPressed: () => _copyTransactionNumber(transaction),
-                      tooltip: 'Copy Transaction Number',
+                      tooltip: 'Salin Nomor Transaksi',
                       size: AppIconButtonSize.small,
                       variant: AppIconButtonVariant.ghost,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     AppIconButton(
                       Icons.undo,
-                      onPressed: transaction.status == 'Completed'
+                      onPressed: transaction.status == 'Selesai'
                           ? () => _processRefund(transaction)
                           : null,
-                      tooltip: 'Process Refund',
+                      tooltip: 'Proses Pengembalian Dana',
                       size: AppIconButtonSize.small,
                       variant: AppIconButtonVariant.ghost,
                     ),
@@ -578,15 +578,15 @@ class _TransactionHistoryPageState
           ),
           const SizedBox(height: AppSpacing.lg),
           AppText(
-            isSearching ? 'No transactions found' : 'No transactions found',
+            isSearching ? 'Tidak ada transaksi ditemukan' : 'Tidak ada transaksi ditemukan',
             variant: AppTextVariant.titleMedium,
             color: AppColors.textSecondary,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppText(
             isSearching
-                ? 'Try searching by transaction number, item name, or payment method'
-                : 'Transactions will appear here once you start making sales',
+                ? 'Coba cari berdasarkan nomor transaksi, nama item, atau metode pembayaran'
+                : 'Transaksi akan muncul di sini setelah Anda mulai melakukan penjualan',
             variant: AppTextVariant.bodyMedium,
             color: AppColors.textHint,
             textAlign: TextAlign.center,
@@ -598,9 +598,9 @@ class _TransactionHistoryPageState
 
   Color _getStatusColor(String status) {
     switch (status) {
-      case 'Completed':
+      case 'Selesai':
         return AppColors.success;
-      case 'Refunded':
+      case 'Dikembalikan':
         return AppColors.error;
       default:
         return AppColors.textSecondary;
@@ -612,9 +612,9 @@ class _TransactionHistoryPageState
     final difference = now.difference(date);
 
     if (difference.inDays == 0) {
-      return 'Today ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+      return 'Hari ini ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     } else if (difference.inDays == 1) {
-      return 'Yesterday ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+      return 'Kemarin ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     } else {
       return '${date.day}/${date.month}/${date.year} ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     }
@@ -637,7 +637,7 @@ class _TransactionHistoryPageState
               ),
               const SizedBox(width: AppSpacing.sm),
               AppText(
-                'Filter & Sort',
+                'Filter & Urutkan',
                 variant: AppTextVariant.titleLarge,
                 color: AppColors.textPrimary,
               ),
@@ -649,8 +649,8 @@ class _TransactionHistoryPageState
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildFilterSection(
-                  'Transaction Status',
-                  ['All', 'Completed', 'Refunded'],
+                  'Status Transaksi',
+                  ['Semua', 'Selesai', 'Dikembalikan'],
                   _selectedFilter,
                   (value) {
                     _onFilterChanged(value);
@@ -659,8 +659,8 @@ class _TransactionHistoryPageState
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 _buildFilterSection(
-                  'Sort Order',
-                  ['Newest', 'Oldest', 'Highest Amount', 'Lowest Amount'],
+                  'Urutan',
+                  ['Terbaru', 'Terlama', 'Jumlah Tertinggi', 'Jumlah Terendah'],
                   _selectedSort,
                   (value) {
                     setState(() => _selectedSort = value);
@@ -672,7 +672,7 @@ class _TransactionHistoryPageState
           ),
           actions: [
             AppButton(
-              'Apply Filters',
+              'Terapkan Filter',
               variant: AppButtonVariant.primary,
               onPressed: () => Navigator.pop(context),
             ),
@@ -767,9 +767,9 @@ class _TransactionHistoryPageState
   void _copyTransactionNumber(Transaction transaction) async {
     try {
       await Clipboard.setData(ClipboardData(text: transaction.id));
-      _showSnackBar('Transaction number ${transaction.id} copied to clipboard');
+      _showSnackBar('Nomor transaksi ${transaction.id} disalin ke clipboard');
     } catch (e) {
-      _showSnackBar('Failed to copy transaction number');
+      _showSnackBar('Gagal menyalin nomor transaksi');
     }
   }
 
@@ -778,23 +778,23 @@ class _TransactionHistoryPageState
       context: context,
       builder: (context) => AlertDialog(
         title: AppText(
-          'Process Refund',
+          'Proses Pengembalian Dana',
           variant: AppTextVariant.titleLarge,
           color: AppColors.textPrimary,
         ),
         content: AppText(
-          'Are you sure you want to refund \$${transaction.total.toStringAsFixed(2)} for ${transaction.id}?',
+          'Apakah Anda yakin ingin mengembalikan dana sebesar Rp${transaction.total.toStringAsFixed(2)} untuk ${transaction.id}?',
           variant: AppTextVariant.bodyMedium,
           color: AppColors.textSecondary,
         ),
         actions: [
           AppButton(
-            'Cancel',
+            'Batal',
             variant: AppButtonVariant.secondary,
             onPressed: () => Navigator.pop(context),
           ),
           AppButton(
-            'Refund',
+            'Kembalikan Dana',
             variant: AppButtonVariant.danger,
             onPressed: () async {
               Navigator.pop(context);
@@ -802,11 +802,11 @@ class _TransactionHistoryPageState
                 final transactionService = ref.read(transactionServiceProvider);
                 await transactionService.updateTransactionStatus(
                   transaction.id,
-                  'Refunded',
+                  'Dikembalikan',
                 );
-                _showSnackBar('Refund processed for ${transaction.id}');
+                _showSnackBar('Pengembalian dana untuk ${transaction.id} berhasil diproses');
               } catch (e) {
-                _showSnackBar('Failed to process refund: $e');
+                _showSnackBar('Gagal memproses pengembalian dana: $e');
               }
             },
           ),

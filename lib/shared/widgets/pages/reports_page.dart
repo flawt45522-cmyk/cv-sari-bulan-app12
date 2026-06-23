@@ -21,7 +21,7 @@ class ReportsPage extends ConsumerWidget {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Reports & Analytics',
+            'Laporan & Analitik',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -92,24 +92,24 @@ class ReportsPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText('Sales Summary', variant: AppTextVariant.titleLarge),
+                AppText('Ringkasan Penjualan', variant: AppTextVariant.titleLarge),
                 const SizedBox(height: AppSpacing.lg),
                 Row(
                   children: [
                     Expanded(
                       child: _buildSummaryCard(
-                        'Today',
-                        '\$${todayTotal.toStringAsFixed(2)}',
-                        '${todayTransactions.length} sales',
+                        'Hari Ini',
+                        'Rp${todayTotal.toStringAsFixed(2)}',
+                        '${todayTransactions.length} penjualan',
                         AppColors.primary,
                       ),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: _buildSummaryCard(
-                        'This Week',
-                        '\$${weekTotal.toStringAsFixed(2)}',
-                        '${weekTransactions.length} sales',
+                        'Minggu Ini',
+                        'Rp${weekTotal.toStringAsFixed(2)}',
+                        '${weekTransactions.length} penjualan',
                         AppColors.secondary,
                       ),
                     ),
@@ -120,18 +120,18 @@ class ReportsPage extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: _buildSummaryCard(
-                        'This Month',
-                        '\$${monthTotal.toStringAsFixed(2)}',
-                        '${monthTransactions.length} sales',
+                        'Bulan Ini',
+                        'Rp${monthTotal.toStringAsFixed(2)}',
+                        '${monthTransactions.length} penjualan',
                         AppColors.success,
                       ),
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: _buildSummaryCard(
-                        'This Year',
-                        '\$${yearTotal.toStringAsFixed(2)}',
-                        '${yearTransactions.length} sales',
+                        'Tahun Ini',
+                        'Rp${yearTotal.toStringAsFixed(2)}',
+                        '${yearTransactions.length} penjualan',
                         AppColors.info,
                       ),
                     ),
@@ -148,9 +148,9 @@ class ReportsPage extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             children: [
-              AppText('Sales Summary', variant: AppTextVariant.titleLarge),
+              AppText('Ringkasan Penjualan', variant: AppTextVariant.titleLarge),
               const SizedBox(height: AppSpacing.lg),
-              AppText('Error loading data: $error', color: AppColors.error),
+              AppText('Gagal memuat data: $error', color: AppColors.error),
             ],
           ),
         ),
@@ -225,11 +225,11 @@ class ReportsPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText('Top Products', variant: AppTextVariant.titleLarge),
+                AppText('Produk Terlaris', variant: AppTextVariant.titleLarge),
                 const SizedBox(height: AppSpacing.lg),
                 if (sortedProducts.isEmpty)
                   AppText(
-                    'No sales data available',
+                    'Tidak ada data penjualan',
                     color: AppColors.textSecondary,
                   )
                 else
@@ -240,8 +240,8 @@ class ReportsPage extends ConsumerWidget {
                     final product = entry.value.value;
                     return _buildProductItem(
                       product['name'],
-                      '\$${product['price'].toStringAsFixed(2)}',
-                      '${product['quantity']} sold',
+                      'Rp${product['price'].toStringAsFixed(2)}',
+                      '${product['quantity']} terjual',
                       index + 1,
                     );
                   }).toList(),
@@ -256,9 +256,9 @@ class ReportsPage extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             children: [
-              AppText('Top Products', variant: AppTextVariant.titleLarge),
+              AppText('Produk Terlaris', variant: AppTextVariant.titleLarge),
               const SizedBox(height: AppSpacing.lg),
-              AppText('Error loading data: $error', color: AppColors.error),
+              AppText('Gagal memuat data: $error', color: AppColors.error),
             ],
           ),
         ),
@@ -327,25 +327,25 @@ class ReportsPage extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    AppText('Recent Sales', variant: AppTextVariant.titleLarge),
+                    AppText('Penjualan Terbaru', variant: AppTextVariant.titleLarge),
                     const Spacer(),
                     AppButton(
-                      'View All',
+                      'Lihat Semua',
                       variant: AppButtonVariant.text,
                       onPressed: () =>
-                          _showSnackBar(context, 'Viewing all sales'),
+                          _showSnackBar(context, 'Melihat semua penjualan'),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 if (recentTransactions.isEmpty)
-                  AppText('No recent sales', color: AppColors.textSecondary)
+                  AppText('Tidak ada penjualan terbaru', color: AppColors.textSecondary)
                 else
                   ...recentTransactions.take(4).map((transaction) {
                     final timeAgo = _getTimeAgo(transaction.createdAt);
                     return _buildSaleItem(
                       transaction.id,
-                      '\$${transaction.total.toStringAsFixed(2)}',
+                      'Rp${transaction.total.toStringAsFixed(2)}',
                       timeAgo,
                       transaction.status,
                     );
@@ -361,9 +361,9 @@ class ReportsPage extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             children: [
-              AppText('Recent Sales', variant: AppTextVariant.titleLarge),
+              AppText('Penjualan Terbaru', variant: AppTextVariant.titleLarge),
               const SizedBox(height: AppSpacing.lg),
-              AppText('Error loading data: $error', color: AppColors.error),
+              AppText('Gagal memuat data: $error', color: AppColors.error),
             ],
           ),
         ),
@@ -419,13 +419,13 @@ class ReportsPage extends ConsumerWidget {
     final difference = now.difference(dateTime);
 
     if (difference.inMinutes < 1) {
-      return 'Just now';
+      return 'Baru saja';
     } else if (difference.inMinutes < 60) {
-      return '${difference.inMinutes} minutes ago';
+      return '${difference.inMinutes} menit yang lalu';
     } else if (difference.inHours < 24) {
-      return '${difference.inHours} hours ago';
+      return '${difference.inHours} jam yang lalu';
     } else if (difference.inDays < 7) {
-      return '${difference.inDays} days ago';
+      return '${difference.inDays} hari yang lalu';
     } else {
       return '${dateTime.day}/${dateTime.month}/${dateTime.year}';
     }

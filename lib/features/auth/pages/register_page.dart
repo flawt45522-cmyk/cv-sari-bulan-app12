@@ -33,8 +33,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           child: Column(
             children: [
               AuthHeader(
-                title: 'Create Account',
-                subtitle: 'Join thousands of businesses using EasySell POS',
+                title: 'Buat Akun',
+                subtitle: 'Bergabunglah dengan ribuan bisnis yang menggunakan CV. Sari Bulan POS',
                 showLogo: true,
                 onBack: () {
                   if (context.canPop()) {
@@ -60,16 +60,16 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 ),
               ),
               AuthFooter(
-                primaryText: 'Already have an account?',
-                actionText: 'Sign In',
+                primaryText: 'Sudah punya akun?',
+                actionText: 'Masuk',
                 onAction: () => context.go('/login'),
                 links: [
                   AppTextButton(
-                    'Terms of Service',
+                    'Persyaratan Layanan',
                     onPressed: () => _showTermsDialog(),
                   ),
                   AppTextButton(
-                    'Privacy Policy',
+                    'Kebijakan Privasi',
                     onPressed: () => _showPrivacyDialog(),
                   ),
                 ],
@@ -91,7 +91,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       if (mounted) {
         setState(() {
           _errorMessage =
-              'Please agree to the Terms of Service and Privacy Policy';
+              'Harap setujui Persyaratan Layanan dan Kebijakan Privasi';
         });
       }
       return;
@@ -100,7 +100,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     if (password != confirmPassword) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'Passwords do not match';
+          _errorMessage = 'Kata sandi tidak cocok';
         });
       }
       return;
@@ -129,7 +129,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           user = authService.currentUser;
           if (user != null) {
           } else {
-            throw Exception('User creation failed: $e');
+            throw Exception('Gagal membuat pengguna: $e');
           }
         } else {
           throw e;
@@ -154,7 +154,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           );
         } catch (e) {}
       } else {
-        throw Exception('User creation failed - no user returned');
+        throw Exception('Gagal membuat pengguna - tidak ada pengguna yang dikembalikan');
       }
 
       if (mounted) {
@@ -180,7 +180,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: AppText(
-          'Terms of Service',
+          'Persyaratan Layanan',
           variant: AppTextVariant.titleLarge,
           color: AppColors.textPrimary,
         ),
@@ -189,55 +189,55 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                'Last Updated: December 2024',
+                'Terakhir Diperbarui: Desember 2024',
                 variant: AppTextVariant.caption,
                 color: AppColors.textSecondary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '1. Acceptance of Terms',
+                '1. Penerimaan Persyaratan',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'By using EasySell POS, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our service.',
+                'Dengan menggunakan CV. Sari Bulan POS, Anda setuju untuk terikat oleh Persyaratan Layanan ini. Jika Anda tidak menyetujui persyaratan ini, mohon jangan gunakan layanan kami.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '2. Use of Service',
+                '2. Penggunaan Layanan',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'EasySell POS is designed for legitimate business purposes. You may not use the service for any illegal or unauthorized activities.',
+                'CV. Sari Bulan POS dirancang untuk tujuan bisnis yang sah. Anda tidak boleh menggunakan layanan ini untuk aktivitas ilegal atau tidak sah.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '3. Data and Privacy',
+                '3. Data dan Privasi',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'Your business data is stored securely and is only accessible to you. We do not share your data with third parties without your explicit consent.',
+                'Data bisnis Anda disimpan dengan aman dan hanya dapat diakses oleh Anda. Kami tidak membagikan data Anda dengan pihak ketiga tanpa persetujuan eksplisit Anda.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '4. Service Availability',
+                '4. Ketersediaan Layanan',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'We strive to maintain high service availability, but we do not guarantee uninterrupted access to the service.',
+                'Kami berusaha untuk menjaga ketersediaan layanan yang tinggi, tetapi kami tidak menjamin akses tanpa gangguan ke layanan.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
@@ -245,7 +245,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ),
         ),
         actions: [
-          AppTextButton('Close', onPressed: () => Navigator.pop(context)),
+          AppTextButton('Tutup', onPressed: () => Navigator.pop(context)),
         ],
       ),
     );
@@ -256,7 +256,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: AppText(
-          'Privacy Policy',
+          'Kebijakan Privasi',
           variant: AppTextVariant.titleLarge,
           color: AppColors.textPrimary,
         ),
@@ -265,67 +265,67 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                'Last Updated: December 2024',
+                'Terakhir Diperbarui: Desember 2024',
                 variant: AppTextVariant.caption,
                 color: AppColors.textSecondary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '1. Information We Collect',
+                '1. Informasi yang Kami Kumpulkan',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'We collect information you provide directly to us, such as when you create an account, including your name, email address, and business information.',
+                'Kami mengumpulkan informasi yang Anda berikan langsung kepada kami, seperti saat Anda membuat akun, termasuk nama, alamat email, dan informasi bisnis Anda.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '2. How We Use Your Information',
+                '2. Bagaimana Kami Menggunakan Informasi Anda',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'We use your information to provide, maintain, and improve our services, process transactions, and communicate with you about your account.',
+                'Kami menggunakan informasi Anda untuk menyediakan, memelihara, dan meningkatkan layanan kami, memproses transaksi, dan berkomunikasi dengan Anda tentang akun Anda.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '3. Data Security',
+                '3. Keamanan Data',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.',
+                'Kami menerapkan langkah-langkah keamanan yang sesuai untuk melindungi informasi pribadi Anda dari akses, perubahan, pengungkapan, atau penghancuran yang tidak sah.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '4. Data Sharing',
+                '4. Berbagi Data',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law.',
+                'Kami tidak menjual, memperdagangkan, atau mentransfer informasi pribadi Anda ke pihak ketiga tanpa persetujuan Anda, kecuali sebagaimana diwajibkan oleh hukum.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.md),
               AppText(
-                '5. Your Rights',
+                '5. Hak Anda',
                 variant: AppTextVariant.titleSmall,
                 color: AppColors.textPrimary,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppText(
-                'You have the right to access, update, or delete your personal information. You can do this through your account settings or by contacting us.',
+                'Anda memiliki hak untuk mengakses, memperbarui, atau menghapus informasi pribadi Anda. Anda dapat melakukannya melalui pengaturan akun Anda atau dengan menghubungi kami.',
                 variant: AppTextVariant.bodyMedium,
                 color: AppColors.textPrimary,
               ),
@@ -333,7 +333,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ),
         ),
         actions: [
-          AppTextButton('Close', onPressed: () => Navigator.pop(context)),
+          AppTextButton('Tutup', onPressed: () => Navigator.pop(context)),
         ],
       ),
     );

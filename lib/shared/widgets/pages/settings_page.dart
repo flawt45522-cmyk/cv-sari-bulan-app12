@@ -46,7 +46,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         titleWidget: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: AppText(
-            'Settings',
+            'Pengaturan',
             variant: AppTextVariant.titleLarge,
             color: AppColors.textPrimary,
           ),
@@ -68,7 +68,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 : AppIconButton(
                     Icons.save,
                     onPressed: _isSaving ? null : () => _saveBusinessName(),
-                    tooltip: 'Save Settings',
+                    tooltip: 'Simpan Pengaturan',
                   ),
           ),
         ],
@@ -96,7 +96,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Business Settings', variant: AppTextVariant.titleLarge),
+            AppText('Pengaturan Bisnis', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
             businessNameAsync.when(
               data: (businessName) {
@@ -107,8 +107,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   children: [
                     AppTextField(
                       controller: _businessNameController,
-                      label: 'Business Name',
-                      hint: 'Enter your business name',
+                      label: 'Nama Bisnis',
+                      hint: 'Masukkan nama bisnis Anda',
                       enabled: !_isSaving,
                     ),
                     if (_isSaving)
@@ -134,7 +134,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stack) => AppText(
-                'Error loading business name: $error',
+                'Gagal memuat nama bisnis: $error',
                 variant: AppTextVariant.bodySmall,
                 color: AppColors.error,
               ),
@@ -152,12 +152,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('About', variant: AppTextVariant.titleLarge),
+            AppText('Tentang', variant: AppTextVariant.titleLarge),
             const SizedBox(height: AppSpacing.lg),
-            AppText('EasySell POS v1.0.0', variant: AppTextVariant.bodyMedium),
+            AppText('CV. Sari Bulan POS v1.0.0', variant: AppTextVariant.bodyMedium),
             const SizedBox(height: AppSpacing.sm),
             AppText(
-              'A simple point-of-sale solution for small businesses',
+              'Solusi point-of-sale sederhana untuk usaha kecil',
               variant: AppTextVariant.bodySmall,
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -166,7 +166,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             SizedBox(
               width: double.infinity,
               child: AppButton(
-                'Logout',
+                'Keluar',
                 variant: AppButtonVariant.danger,
                 onPressed: () => _showLogoutDialog(),
                 icon: Icons.logout,
@@ -182,18 +182,20 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const AppText('Logout'),
+        title: const AppText('Keluar',
+        variant: AppTextVariant.titleLarge,
+        ),
         content: const AppText(
-          'Are you sure you want to logout? You will need to sign in again to access your account.',
+          'Apakah Anda yakin ingin keluar? Anda harus masuk kembali untuk mengakses akun Anda.',
         ),
         actions: [
           AppButton(
-            'Cancel',
+            'Batal',
             variant: AppButtonVariant.text,
             onPressed: () => Navigator.pop(context),
           ),
           AppButton(
-            'Logout',
+            'Keluar',
             variant: AppButtonVariant.danger,
             onPressed: () async {
               Navigator.pop(context);
@@ -211,12 +213,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       await authService.signOut();
 
       if (mounted) {
-        _showSnackBar('Logged out successfully');
+        _showSnackBar('Berhasil keluar');
         context.go('/welcome');
       }
     } catch (e) {
       if (mounted) {
-        _showSnackBar('Error logging out: ${e.toString()}');
+        _showSnackBar('Gagal keluar: ${e.toString()}');
       }
     }
   }
@@ -232,16 +234,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       final businessName = _businessNameController.text.trim();
 
       if (businessName.isEmpty) {
-        _showSnackBar('Business name cannot be empty');
+        _showSnackBar('Nama bisnis tidak boleh kosong');
         return;
       }
 
       await ref
           .read(businessNameProvider.notifier)
           .updateBusinessName(businessName);
-      _showSnackBar('Business name saved successfully');
+      _showSnackBar('Nama bisnis berhasil disimpan');
     } catch (e) {
-      _showSnackBar('Error saving business name: ${e.toString()}');
+      _showSnackBar('Gagal menyimpan nama bisnis: ${e.toString()}');
     } finally {
       if (mounted) {
         setState(() {

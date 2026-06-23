@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.fachrinfl.easysell"
+    namespace = "com.cvsaribulan.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.fachrinfl.easysell"
+        applicationId = "com.cvsaribulan.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
